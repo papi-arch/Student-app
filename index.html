@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Timetable Planner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>University Timetable Planner</h1>
+        <p>Plan classes, set reminder alarms, and stay on top of your week.</p>
+      </header>
+
+      <section class="panel">
+        <h2>Add Class</h2>
+        <form id="class-form">
+          <div class="grid">
+            <label>
+              Course Name
+              <input id="course" type="text" required placeholder="e.g., Calculus I" />
+            </label>
+            <label>
+              Day
+              <select id="day" required>
+                <option value="Monday">Monday</option>
+                <option value="Tuesday">Tuesday</option>
+                <option value="Wednesday">Wednesday</option>
+                <option value="Thursday">Thursday</option>
+                <option value="Friday">Friday</option>
+                <option value="Saturday">Saturday</option>
+                <option value="Sunday">Sunday</option>
+              </select>
+            </label>
+            <label>
+              Start Time
+              <input id="start-time" type="time" required />
+            </label>
+            <label>
+              End Time
+              <input id="end-time" type="time" required />
+            </label>
+            <label>
+              Location
+              <input id="location" type="text" placeholder="Room / Building" />
+            </label>
+            <label>
+              Reminder Before Class
+              <select id="reminder-offset" required>
+                <option value="5">5 minutes</option>
+                <option value="10">10 minutes</option>
+                <option value="15" selected>15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">1 hour</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit">Add to Timetable</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title-row">
+          <h2>Your Weekly Timetable</h2>
+          <button id="clear-all" class="danger" type="button">Clear All</button>
+        </div>
+        <p id="empty-state">No classes yet. Add your first class above.</p>
+        <div id="timetable"></div>
+      </section>
+    </main>
+
+    <audio id="alarm-sound" preload="auto">
+      <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg" />
+    </audio>
+
+    <script src="app.js"></script>
+  </body>
+</html>
